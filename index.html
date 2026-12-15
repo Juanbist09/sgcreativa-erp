@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#FE5000"><link rel="apple-touch-icon" href="img/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SG ERP"><link rel="icon" href="img/icon-192.png">
+<title>SG Creativa ERP · Demo</title>
+<style>
+:root{--nar:#FE5000;--gri:#454142;--g2:#7F7F7F;--g3:#E8E8E5;--bg:#F5F5F3;--ok:#2E9E5B;--warn:#E0A800;--bad:#D64545}
+*{box-sizing:border-box}body{margin:0;font:14px Calibri,"Segoe UI",sans-serif;color:var(--gri);background:var(--bg);display:flex;min-height:100vh}
+h1,h2,h3{font-family:"Century Gothic",sans-serif;margin:0}
+aside{width:240px;background:var(--gri);color:#fff;flex-shrink:0;display:flex;flex-direction:column}
+aside .logo{padding:20px 18px;border-bottom:1px solid #5a5657}aside .logo img{height:38px}
+aside nav{padding:10px 0;flex:1;overflow:auto}
+aside a{display:flex;align-items:center;gap:10px;padding:9px 18px;color:#ddd;text-decoration:none;font-size:14px;border-left:3px solid transparent}
+aside a:hover{background:#4f4b4c}aside a.on{background:#3a3637;border-left-color:var(--nar);color:#fff;font-weight:bold}
+aside a .n{width:22px;height:22px;border-radius:5px;background:#5a5657;font-size:11px;display:grid;place-items:center}
+aside a.on .n{background:var(--nar)}aside a .soon{margin-left:auto;font-size:10px;color:#aaa}
+aside .grp{padding:12px 18px 4px;font-size:10px;letter-spacing:1px;color:#aaa;text-transform:uppercase}
+main{flex:1;min-width:0}
+header{background:#fff;padding:14px 28px;display:flex;align-items:center;gap:16px;border-bottom:1px solid var(--g3)}
+header .s{flex:1;max-width:380px;padding:8px 12px;border:1px solid var(--g3);border-radius:8px;background:var(--bg)}
+header .u{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:13px}
+header .av{width:34px;height:34px;border-radius:50%;background:var(--nar);color:#fff;display:grid;place-items:center;font-weight:bold}
+.wrap{padding:24px 28px}.top{display:flex;align-items:end;justify-content:space-between;margin-bottom:18px}
+.top p{margin:4px 0 0;color:var(--g2)}
+.sel{padding:7px 10px;border:1px solid var(--g3);border-radius:8px;background:#fff}
+.btn{background:var(--nar);color:#fff;border:0;padding:9px 14px;border-radius:8px;font-weight:bold;cursor:pointer}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.card{background:#fff;border-radius:12px;padding:18px;border:1px solid var(--g3)}
+.kpi .l{font-size:12px;color:var(--g2);text-transform:uppercase;letter-spacing:.5px}
+.kpi .v{font:bold 26px "Century Gothic",sans-serif;margin:6px 0}
+.up{color:var(--ok);font-size:12px}.dn{color:var(--bad);font-size:12px}
+.row{display:grid;gap:14px;margin-bottom:16px}.r21{grid-template-columns:2fr 1fr}.r11{grid-template-columns:1fr 1fr}
+.card h3{font-size:15px;margin-bottom:14px;display:flex;justify-content:space-between}.card h3 small{font:12px Calibri;color:var(--g2)}
+table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;color:var(--g2);font-weight:normal;padding:6px 8px;border-bottom:1px solid var(--g3)}
+td{padding:8px;border-bottom:1px solid #f0f0ee}td.r,th.r{text-align:right}
+.tag{padding:3px 8px;border-radius:10px;font-size:11px;font-weight:bold}
+.t-ok{background:#E3F4EA;color:var(--ok)}.t-w{background:#FFF4D6;color:#9a7400}.t-b{background:#FBE5E5;color:var(--bad)}.t-n{background:#FFE9DD;color:var(--nar)}
+.bar{height:8px;background:var(--g3);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--nar)}
+.alert{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #f0f0ee;font-size:13px}.alert b{display:block}
+.dot{width:9px;height:9px;border-radius:50%;margin-top:5px;flex-shrink:0}
+.funnel div{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:13px}.funnel span{width:110px}
+.funnel em{height:24px;background:var(--nar);border-radius:4px;color:#fff;font-style:normal;font-size:12px;display:flex;align-items:center;padding-left:8px}
+.demo{background:#FFE9DD;color:var(--nar);font-size:12px;padding:6px 28px}
+.ph{text-align:center;padding:80px 20px;color:var(--g2)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}.tabs button{white-space:nowrap;border:1px solid var(--g3);background:#fff;padding:7px 14px;border-radius:8px;cursor:pointer}.tabs button.on{background:var(--gri);color:#fff}
+.btn2{background:#fff;border:1px solid var(--g3);padding:8px 12px;border-radius:8px;cursor:pointer}
+.kan{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.col{background:#ECECE9;border-radius:10px;padding:10px;min-height:300px}
+.col h4{margin:0 0 8px;font-size:13px;display:flex;justify-content:space-between}.op{background:#fff;border-radius:8px;padding:10px;margin-bottom:8px;font-size:12px;border-left:3px solid var(--nar);cursor:grab}
+.op b{font-size:13px;display:block}.op .m{font-weight:bold;color:var(--nar);margin-top:4px}
+input.f,select.f,textarea.f{width:100%;padding:7px 9px;border:1px solid var(--g3);border-radius:6px;font:inherit}label.l{font-size:11px;color:var(--g2);display:block;margin-bottom:3px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.it td{vertical-align:top}.it input{width:100%;padding:5px;border:1px solid var(--g3);border-radius:5px;font:inherit}
+.cost{background:#FFF7F2;font-size:12px}.cost input{width:80px}.tot{width:320px;margin-left:auto}.tot td{padding:5px 8px}
+.modal{position:fixed;inset:0;background:#0006;display:grid;place-items:center;z-index:9}.modal .card{width:min(640px,94vw);max-height:90vh;overflow:auto}
+.kan2{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(190px,1fr);gap:10px;overflow-x:auto;padding-bottom:6px}
+tr.click{cursor:pointer}tr.click:hover{background:#FAFAF8}
+.hamb{display:none;background:none;border:0;font-size:24px;color:var(--gri);cursor:pointer;padding:0 4px}
+.velo{display:none}
+@media (max-width:820px){
+ body{display:block}
+ aside{position:fixed;top:0;left:0;bottom:0;z-index:20;transform:translateX(-100%);transition:transform .25s;width:250px}
+ body.menu aside{transform:none}
+ body.menu .velo{display:block;position:fixed;inset:0;background:#0007;z-index:19}
+ .hamb{display:block}
+ header{padding:10px 14px;gap:10px;position:sticky;top:0;z-index:10}
+ header .s{min-width:0;font-size:13px}
+ header .u>div:first-child{display:none}
+ .demo{padding:6px 14px}
+ .wrap{padding:16px 12px}
+ .top{flex-direction:column;align-items:stretch;gap:10px}
+ .top>div:last-child{display:flex;flex-wrap:wrap;gap:6px}
+ h1{font-size:22px}
+ .kpis,.kpis[style]{grid-template-columns:1fr 1fr!important;gap:10px}
+ .kpi .v{font-size:19px;word-break:break-word}
+ .card{padding:14px;overflow-x:auto}
+ .row,.r21,.r11,.grid4,[style*="grid-template-columns"]{grid-template-columns:1fr!important}
+ .tabs{overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+ .tabs button{white-space:nowrap;flex-shrink:0}
+ table{font-size:12px;min-width:520px}
+ .modal table,.funnel table{min-width:0}
+ .kan{grid-template-columns:repeat(5,78vw);overflow-x:auto}
+ .tot{width:100%}
+ [style*="grid-template-columns"]>*,.row>*{min-width:0}
+ span[style*="width:260px"]{width:42%!important;flex-shrink:0}
+ .card h3{flex-wrap:wrap;gap:6px}
+}
+#obBody td.r,#hBody td.r{white-space:nowrap}
+</style></head><body>
+<aside>
+ <div class="logo"><img src="img/logo_blanco.png" alt="SG Creativa"></div>
+ <nav id="nav"></nav>
+</aside>
+<div class="velo" onclick="document.body.classList.remove('menu')"></div>
+<main>
+ <div class="demo">Modo demostración · todos los datos son ficticios</div>
+ <header><button class="hamb" onclick="document.body.classList.toggle('menu')" aria-label="Menú">☰</button><input class="s" placeholder="Buscar cliente, obra, cotización, OC…"><div class="u"><div><b>Gerencia General</b><br><span style="color:#7F7F7F">SG Creativa Perú S.A.C.</span></div><div class="av">GG</div></div></header>
+ <div class="wrap" id="view"></div>
+</main>
+<script>
+const SECC=[["General",[["Inicio","Panel gerencial",1]]],
+["Comercial",[["CRM","Clientes y oportunidades"],["Ventas","Cotizaciones, pedidos y facturación"]]],
+["Operaciones",[["Proyectos","Obras y control de costos"],["Compras","Proveedores y órdenes de compra"],["Inventario","Almacén y stock"],["Producción","Taller y órdenes de trabajo"]]],
+["Finanzas",[["Tesorería","Bancos, cobros y pagos"],["Contabilidad","Asientos, libros PLE y SIRE"],["Activo fijo","Maquinaria y depreciación"],["Gerencia financiera","Indicadores, deudas, presupuesto y dólares"]]],
+["Personas",[["RR.HH.","Planilla, tareo y SST"]]],
+["Gestión",[["Reportes","Indicadores y exportación"],["Configuración","Empresa, usuarios y permisos"]]]];
+let i=0,nav="";SECC.forEach(([g,it])=>{nav+=`<div class="grp">${g}</div>`;it.forEach(([n,d,on])=>{i++;nav+=`<a href="#" class="${on?'on':''}" title="${d}" onclick="go(this,'${n}','${d}');return false"><span class="n">${i}</span>${n}${(true||n=='CRM'||n=='Ventas'||n=='Proyectos'||n=='Compras'||n=='Inventario'||n=='Producción'||n=='Tesorería'||n=='Contabilidad'||n=='Activo fijo'||n=='RR.HH.')?'':'<span class="soon">pronto</span>'}</a>`})});
+document.getElementById("nav").innerHTML=nav;
+const S=n=>"S/ "+n.toLocaleString("es-PE");
+function go(el,n,d){document.body.classList.remove("menu");scrollTo(0,0);document.querySelectorAll("aside a").forEach(a=>a.classList.remove("on"));el.classList.add("on");
+ if(n==="Inicio")return inicio();
+ if(n==="CRM")return crm();
+ if(n==="Ventas")return ventas();
+ if(n==="Proyectos")return proyectos();
+ if(n==="Compras")return compras();
+ if(n==="Inventario")return inventario();
+ if(n==="Gerencia financiera")return gerenciaFin();
+ if(n==="Producción")return produccion();
+ if(n==="Tesorería")return tesoreria();
+ if(n==="Contabilidad")return contabilidad();
+ if(n==="Activo fijo")return activos();
+ if(n==="RR.HH.")return rrhh();
+ if(n==="Reportes")return reportes();
+ if(n==="Configuración")return config();
+ document.getElementById("view").innerHTML=`<div class="top"><div><h1>${n}</h1><p>${d}</p></div></div><div class="card ph"><h2>Sección en construcción</h2><p>La construiremos en la siguiente etapa de la demo.</p></div>`}
+function inicio(){
+ const mes=[["Jul",182],["Ago",214],["Set",196],["Oct",241],["Nov",268],["Dic",119]];
+ const mx=300,W=560,Hh=190;let bars="";mes.forEach(([m,v],k)=>{const h=v/mx*Hh,x=30+k*88;bars+=`<rect x="${x}" y="${Hh-h+10}" width="46" height="${h}" rx="4" fill="${k==5?'#FFB48A':'#FE5000'}"/><text x="${x+23}" y="${Hh-h+4}" text-anchor="middle" font-size="11" fill="#454142">${v}k</text><text x="${x+23}" y="${Hh+28}" text-anchor="middle" font-size="12" fill="#7F7F7F">${m}</text>`});
+ const obras=[["OB-26-041","Tienda Plaza Norte · Retail Andino","Fabricación",62,148500,92300,"ok"],["OB-26-043","Oficinas San Isidro · Grupo Lumen","Instalación",88,96200,91800,"w"],["OB-26-044","Stand feria · Café Altura","Diseño",15,38700,4100,"ok"],["OB-26-045","Showroom Surco · Casa Nórdica","Fabricación",47,212000,118900,"ok"],["OB-26-046","Isla mall Jockey · Óptica Visión","Instalación",95,54300,58900,"b"]];
+ const tag={ok:["t-ok","En presupuesto"],w:["t-w","Al límite"],b:["t-b","Sobrecosto"]};
+ let tr="";obras.forEach(([c,n,e,a,p,g,s])=>{tr+=`<tr><td><b>${c}</b><br><span style="color:#7F7F7F">${n}</span></td><td>${e}</td><td style="width:120px"><div class="bar"><i style="width:${a}%"></i></div><small>${a}%</small></td><td class="r">${S(p)}</td><td class="r">${S(g)}</td><td><span class="tag ${tag[s][0]}">${tag[s][1]}</span></td></tr>`});
+ document.getElementById("view").innerHTML=`
+ <div class="top"><div><h1>Buenos días 👋</h1><p>Resumen de la empresa al 4 de diciembre de 2026</p></div>
+ <div><select class="sel"><option>Diciembre 2026</option><option>Noviembre 2026</option><option>Año 2026</option></select> <button class="btn" onclick="irVentas(true)">+ Nueva cotización</button></div></div>
+ <div class="kpis">
+  <div class="card kpi"><div class="l">Ventas del mes</div><div class="v">${S(119400)}</div><span class="up">▲ 12% vs. dic 2025</span></div>
+  <div class="card kpi"><div class="l">Margen bruto promedio</div><div class="v">27.4%</div><span class="dn">▼ 1.8 pts · meta 30%</span></div>
+  <div class="card kpi"><div class="l">Por cobrar</div><div class="v">${S(186250)}</div><span class="dn">${S(42800)} vencido</span></div>
+  <div class="card kpi"><div class="l">Saldo en bancos</div><div class="v">${S(94730)}</div><span class="up">BCP · BBVA · B. Nación</span></div>
+ </div>
+ <div class="row r21">
+  <div class="card"><h3>Ventas facturadas (miles de S/) <small>últimos 6 meses · dic en curso</small></h3><svg viewBox="0 0 ${W} ${Hh+40}" width="100%">${bars}</svg></div>
+  <div class="card"><h3>Embudo comercial <small>mes</small></h3><div class="funnel">
+   <div><span>Prospectos</span><em style="width:100%">24</em></div><div><span>Cotizados</span><em style="width:75%">18 · ${S(684000)}</em></div>
+   <div><span>Negociación</span><em style="width:45%">9</em></div><div><span>Ganados</span><em style="width:25%;background:#2E9E5B">5</em></div></div>
+   <p style="color:#7F7F7F;font-size:12px;margin:12px 0 0">Tasa de cierre: <b style="color:#454142">28%</b> · Ticket promedio: <b style="color:#454142">${S(38000)}</b></p></div>
+ </div>
+ <div class="row r21">
+  <div class="card"><h3>Obras activas · presupuesto vs. gasto real <small>5 obras</small></h3>
+   <table><tr><th>Obra</th><th>Etapa</th><th>Avance</th><th class="r">Presupuesto</th><th class="r">Gastado</th><th>Estado</th></tr>${tr}</table></div>
+  <div class="card"><h3>Alertas <small>hoy</small></h3>
+   <div class="alert"><span class="dot" style="background:#D64545"></span><div><b>OB-26-046 supera su presupuesto</b>Gasto ${S(58900)} sobre ${S(54300)} (+8.5%)</div></div>
+   <div class="alert"><span class="dot" style="background:#D64545"></span><div><b>3 facturas vencidas</b>Total ${S(42800)} · más antigua 38 días</div></div>
+   <div class="alert"><span class="dot" style="background:#E0A800"></span><div><b>Melamina blanca 18 mm bajo mínimo</b>Quedan 14 planchas · mínimo 40</div></div>
+   <div class="alert"><span class="dot" style="background:#E0A800"></span><div><b>2 OC esperan aprobación</b>SG26-000158 y SG26-000159</div></div>
+   <div class="alert" style="border:0"><span class="dot" style="background:#FE5000"></span><div><b>SCTR de 4 instaladores vence el 15/12</b>Renovar antes de la obra OB-26-045</div></div></div>
+ </div>
+ <div class="row r11">
+  <div class="card"><h3>Cotizaciones pendientes <small>por responder del cliente</small></h3><table>
+   <tr><th>N°</th><th>Cliente</th><th class="r">Monto</th><th>Días</th></tr>
+   <tr><td>1678 - RA - 2026</td><td>Retail Andino</td><td class="r">${S(72400)}</td><td><span class="tag t-w">9</span></td></tr>
+   <tr><td>1681 - GL - 2026</td><td>Grupo Lumen</td><td class="r">${S(31900)}</td><td><span class="tag t-n">4</span></td></tr>
+   <tr><td>1683 - CN - 2026</td><td>Casa Nórdica</td><td class="r">${S(118600)}</td><td><span class="tag t-n">2</span></td></tr>
+   <tr><td>1684 - FM - 2026</td><td>Farmacias Mía</td><td class="r">${S(24750)}</td><td><span class="tag t-n">1</span></td></tr></table></div>
+  <div class="card"><h3>Flujo de caja próximas 4 semanas <small>cobros vs. pagos</small></h3><table>
+   <tr><th>Semana</th><th class="r">Cobros</th><th class="r">Pagos</th><th class="r">Saldo proyectado</th></tr>
+   <tr><td>07–13 dic</td><td class="r">${S(58200)}</td><td class="r">${S(41300)}</td><td class="r"><b>${S(111630)}</b></td></tr>
+   <tr><td>14–20 dic</td><td class="r">${S(36400)}</td><td class="r">${S(62900)}</td><td class="r"><b>${S(85130)}</b></td></tr>
+   <tr><td>21–27 dic</td><td class="r">${S(71000)}</td><td class="r">${S(88500)}</td><td class="r"><b>${S(67630)}</b></td></tr>
+   <tr><td>28 dic–03 ene</td><td class="r">${S(44650)}</td><td class="r">${S(29800)}</td><td class="r"><b>${S(82480)}</b></td></tr></table>
+   <p style="color:#7F7F7F;font-size:12px;margin:10px 0 0">Incluye detracciones (10% fabricación · 4% construcción) en cuenta Banco de la Nación.</p></div>
+ </div>`}
+inicio();
+</script>
+<script src="empresa.ejemplo.js"></script>
+<script src="empresa.js"></script>
+<script src="comercial.js?v=4"></script>
+<script src="proyectos.js?v=8"></script>
+<script src="operaciones.js?v=5"></script>
+<script src="finanzas.js?v=3"></script>
+<script src="rrhh.js?v=4"></script>
+<script src="adicionales.js?v=5"></script>
+<script src="tesoreria2.js?v=1"></script>
+<script src="contab2.js?v=2"></script>
+<script src="finanzas3.js?v=2"></script>
+<script src="cronograma2.js?v=3"></script>
+<script src="documentos.js?v=2"></script>
+<script src="resumenes.js?v=4"></script>
+<script src="inventario2.js?v=2"></script>
+<script src="produccion2.js?v=1"></script>
+<script src="registro.js?v=1"></script>
+<script src="estados.js?v=1"></script>
+<script src="rrhh2.js?v=2"></script>
+<script src="pwa.js?v=1"></script>
+<script src="gestion.js?v=5"></script></body></html>
