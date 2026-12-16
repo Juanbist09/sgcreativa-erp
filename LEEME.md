@@ -30,6 +30,7 @@ Luego entrar a http://localhost:8765. Los datos se guardan en el navegador (Conf
 | estados.js | Estados editables desde las listas (cotizaciones, OC, adicionales, etapa de obra) con sus efectos (crear obra, recepción, sumar al contrato) |
 | rrhh2.js | RR.HH. · pestaña Estadísticas (sueldos por área, horas por obra y trabajador, planilla, SST) |
 | pwa.js + sw.js + manifest.webmanifest | Instalable como app (celular y PC): botón «Instalar la app», guía para iPhone y funcionamiento básico sin conexión |
+| nav.js | Historial del navegador (atrás/adelante por pantalla, pestaña y carpeta) y flecha flotante de vidrio. Una pantalla nueva se registra en la tabla P |
 | gestion.js | Inicio con datos en vivo, Reportes, Configuración (roles) |
 
 Al editar un .js, subir el número `?v=` en index.html para que el navegador no use la versión vieja.
